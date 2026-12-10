@@ -60,7 +60,7 @@ The following arguments are supported:
     `region` argument of the provider is used. Changing this creates a new
     security group rule.
 
-* `direction` - (Required, String, ForceNew) The direction of the rule, valid values are __ingress__
+* `direction` - (Required, String) The direction of the rule, valid values are __ingress__
     or __egress__. Changing this creates a new security group rule.
 
 * `ethertype` - (Required, String, ForceNew) The layer 3 protocol type, valid values are __IPv4__
