@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 
-	"github.com/sbercloud/terraform-provider-sbercloud/sbercloud/acceptance"
+	"github.com/sbercloud-terraform/terraform-provider-sbercloud/sbercloud/acceptance"
 )
 
 // Before running the test case, please ensure that there is at least one WAF dedicated instance in the current region.
