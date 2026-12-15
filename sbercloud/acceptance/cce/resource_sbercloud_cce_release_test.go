@@ -11,7 +11,7 @@ import (
 	"github.com/chnsz/golangsdk"
 
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/config"
-	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/acceptance"
+	"github.com/sbercloud/terraform-provider-sbercloud/sbercloud/acceptance"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/utils"
 )
 
@@ -123,9 +123,9 @@ func testAccRelease_basic(name string) string {
 
 %[2]s
 
-resource "huaweicloud_cce_release" "test" {
-  cluster_id = huaweicloud_cce_cluster.test.id
-  chart_id   = huaweicloud_cce_chart.test.id
+resource "sbercloud_cce_release" "test" {
+  cluster_id = sbercloud_cce_cluster.test.id
+  chart_id   = sbercloud_cce_chart.test.id
   name       = "%[3]s"
   namespace  = "default"
   version    = "1.0.0"

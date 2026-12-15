@@ -11,7 +11,7 @@ import (
 	"github.com/chnsz/golangsdk"
 
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/config"
-	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/acceptance"
+	"github.com/sbercloud/terraform-provider-sbercloud/sbercloud/acceptance"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/utils"
 )
 
@@ -111,5 +111,5 @@ resource "sbercloud_cce_access_policy" "test" {
     ids  = ["%[2]s"]
   }
 }
-`, name, acceptance.HW_USER_ID)
+`, name, acceptance.SBC_USER_ID)
 }

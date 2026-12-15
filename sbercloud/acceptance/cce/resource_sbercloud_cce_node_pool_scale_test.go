@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 
-	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/acceptance"
+	"github.com/sbercloud/terraform-provider-sbercloud/sbercloud/acceptance"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/acceptance/common"
 )
 
@@ -34,42 +34,42 @@ func testAccNodePoolScale_base(name string) string {
 	return fmt.Sprintf(`
 %[1]s
 
-data "huaweicloud_availability_zones" "test" {}
+data "sbercloud_availability_zones" "test" {}
 
-data "huaweicloud_compute_flavors" "test" {
-  availability_zone = data.huaweicloud_availability_zones.test.names[0]
+data "sbercloud_compute_flavors" "test" {
+  availability_zone = data.sbercloud_availability_zones.test.names[0]
   performance_type  = "normal"
   cpu_core_count    = 2
   memory_size       = 4
 }
 
-resource "huaweicloud_kps_keypair" "test" {
+resource "sbercloud_kps_keypair" "test" {
   name = "%[2]s"
 }
 
-resource "huaweicloud_cce_cluster" "test" {
+resource "sbercloud_cce_cluster" "test" {
   name                   = "%[2]s"
   flavor_id              = "cce.s1.small"
-  vpc_id                 = huaweicloud_vpc.test.id
-  subnet_id              = huaweicloud_vpc_subnet.test.id
+  vpc_id                 = sbercloud_vpc.test.id
+  subnet_id              = sbercloud_vpc_subnet.test.id
   container_network_type = "overlay_l2"
 }
 
-resource "huaweicloud_networking_secgroup" "test" {
+resource "sbercloud_networking_secgroup" "test" {
   name                 = "zhangjishu-test-secgroup"
   delete_default_rules = true
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule1" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule1" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "ingress"
   ethertype         = "IPv4"
-  remote_ip_prefix  = huaweicloud_vpc.test.cidr
+  remote_ip_prefix  = sbercloud_vpc.test.cidr
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule2" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule2" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "ingress"
   ethertype         = "IPv4"
@@ -78,8 +78,8 @@ resource "huaweicloud_networking_secgroup_rule" "rule2" {
   remote_ip_prefix  = "0.0.0.0/0"
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule3" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule3" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "ingress"
   ethertype         = "IPv4"
@@ -88,37 +88,37 @@ resource "huaweicloud_networking_secgroup_rule" "rule3" {
   remote_ip_prefix  = "0.0.0.0/0"
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule4" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule4" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "ingress"
   ethertype         = "IPv4"
   remote_ip_prefix  = "172.16.0.0/24"
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule5" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule5" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "ingress"
   ethertype         = "IPv4"
-  remote_group_id   = huaweicloud_networking_secgroup.test.id
+  remote_group_id   = sbercloud_networking_secgroup.test.id
 }
 
-resource "huaweicloud_networking_secgroup_rule" "rule6" {
-  security_group_id = huaweicloud_networking_secgroup.test.id
+resource "sbercloud_networking_secgroup_rule" "rule6" {
+  security_group_id = sbercloud_networking_secgroup.test.id
   action            = "allow"
   direction         = "egress"
   ethertype         = "IPv4"
   remote_ip_prefix  = "0.0.0.0/0"
 }
 
-resource "huaweicloud_cce_node_pool" "test" {
-  cluster_id               = huaweicloud_cce_cluster.test.id
+resource "sbercloud_cce_node_pool" "test" {
+  cluster_id               = sbercloud_cce_cluster.test.id
   name                     = "%[2]s"
   os                       = "EulerOS 2.9"
-  flavor_id                = data.huaweicloud_compute_flavors.test.ids[0]
+  flavor_id                = data.sbercloud_compute_flavors.test.ids[0]
   initial_node_count       = 0
-  availability_zone        = data.huaweicloud_availability_zones.test.names[0]
+  availability_zone        = data.sbercloud_availability_zones.test.names[0]
   password                 = "Test@123"
   scall_enable             = false
   min_node_count           = 0
@@ -126,7 +126,7 @@ resource "huaweicloud_cce_node_pool" "test" {
   scale_down_cooldown_time = 0
   priority                 = 0
   type                     = "vm"
-  security_groups          = [huaweicloud_networking_secgroup.test.id]
+  security_groups          = [sbercloud_networking_secgroup.test.id]
 
   root_volume {
     size       = 40
@@ -144,9 +144,9 @@ func testAccNodePoolScale_basic(name string) string {
 	return fmt.Sprintf(`
 %[1]s
 
-resource "huaweicloud_cce_node_pool_scale" "test" {
-  cluster_id         = huaweicloud_cce_cluster.test.id
-  nodepool_id        = huaweicloud_cce_node_pool.test.id
+resource "sbercloud_cce_node_pool_scale" "test" {
+  cluster_id         = sbercloud_cce_cluster.test.id
+  nodepool_id        = sbercloud_cce_node_pool.test.id
   scale_groups       = ["default"]
   desired_node_count = 2
 }

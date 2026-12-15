@@ -6,7 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 
-	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/acceptance"
+	"github.com/sbercloud/terraform-provider-sbercloud/sbercloud/acceptance"
 )
 
 func TestAccCertificateRevoke_basic(t *testing.T) {
@@ -38,5 +38,5 @@ resource "sbercloud_cce_cluster_certificate_revoke" "test" {
   cluster_id = sbercloud_cce_cluster.test.id
   user_id    = "%[2]s"
 }
-`, testAccCluster_basic(name), acceptance.HW_USER_ID)
+`, testAccCluster_basic(name), acceptance.SBC_USER_ID)
 }

@@ -20,6 +20,7 @@ import (
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/lts"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/nat"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/obs"
+	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/waf"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/rabbitmq"
 	rdshuawei "github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/rds"
 	"github.com/huaweicloud/terraform-provider-huaweicloud/huaweicloud/services/rocketmq"
@@ -419,14 +420,23 @@ func Provider() *schema.Provider {
 			"sbercloud_er_route_tables":       er.DataSourceRouteTables(),
 			"sbercloud_er_tags":               er.DataSourceTags(),
 
+			"sbercloud_identity_permissions": iam.DataSourceIdentityPermissions(),
 			"sbercloud_identity_role":        iam.DataSourceIdentityRole(),
+			"sbercloud_identity_roles":       iam.DataSourceV3Roles(),
 			"sbercloud_identity_custom_role": iam.DataSourceIdentityCustomRole(),
 			"sbercloud_identity_group":       iam.DataSourceIdentityGroup(),
 			"sbercloud_identity_projects":    iam.DataSourceIdentityProjects(),
 			"sbercloud_identity_users":       iam.DataSourceIdentityUsers(),
-			"sbercloud_images_image":         ims.DataSourceImagesImageV2(),
-			"sbercloud_images_images":        ims.DataSourceImagesImages(),
+
+			"sbercloud_ims_os_versions":          ims.DataSourceOsVersions(),
+			"sbercloud_images_image":             ims.DataSourceImagesImageV2(),
+			"sbercloud_images_images":            ims.DataSourceImagesImages(),
+			"sbercloud_ims_quotas":               ims.DataSourceImsQuotas(),
+			"sbercloud_ims_images_by_tags":       ims.DataSourceIMSImagesByTags(),
+			"sbercloud_ims_image_shared_members": ims.DataSourceImsImageSharedMembers(),
+
 			"sbercloud_kms_key":              dew.DataSourceKmsKey(),
+
 			"sbercloud_kms_data_key":         dew.DataSourceKmsDataKeyV1(),
 			"sbercloud_lb_listeners":         lb.DataSourceListeners(),
 			"sbercloud_lb_loadbalancer":      lb.DataSourceELBV2Loadbalancer(),
@@ -483,6 +493,9 @@ func Provider() *schema.Provider {
 			"sbercloud_vpn_customer_gateways":          vpn.DataSourceVpnCustomerGateways(),
 			"sbercloud_vpn_connections":                vpn.DataSourceVpnConnections(),
 			"sbercloud_vpn_connection_health_checks":   vpn.DataSourceVpnConnectionHealthChecks(),
+
+			"sbercloud_waf_dedicated_instances":        waf.DataSourceWafDedicatedInstances(),
+			"sbercloud_waf_policies":                   waf.DataSourceWafPolicies(),
 
 			// Legacy
 			"sbercloud_identity_role_v3": iam.DataSourceIdentityRole(),
@@ -722,6 +735,9 @@ func Provider() *schema.Provider {
 			"sbercloud_identity_role":                  iam.ResourceV3Role(),
 			"sbercloud_identity_role_assignment":       iam.ResourceV3GroupRoleAssignment(),
 			"sbercloud_identity_user":                  iam.ResourceIdentityUser(),
+			"sbercloud_identity_user_info":             iam.ResourceV3UserInfo(),
+			"sbercloud_identity_user_password":         iam.ResourceV3UserPassword(),
+			"sbercloud_identity_password_policy":       iam.ResourceV3PasswordPolicy(),
 
 			"sbercloud_images_image": deprecated.ResourceImsImage(),
 			"sbercloud_ims_ecs_system_image":         ims.ResourceEcsSystemImage(),
@@ -830,6 +846,11 @@ func Provider() *schema.Provider {
 			"sbercloud_vpn_customer_gateway":        vpn.ResourceCustomerGateway(),
 			"sbercloud_vpn_connection":              vpn.ResourceConnection(),
 			"sbercloud_vpn_connection_health_check": vpn.ResourceConnectionHealthCheck(),
+
+			"sbercloud_waf_dedicated_instance":      waf.ResourceWafDedicatedInstance(),
+			"sbercloud_waf_policy":                  waf.ResourceWafPolicy(),
+			"sbercloud_waf_certificate":             waf.ResourceWafCertificate(),
+
 			// Legacy
 			"sbercloud_apig_plugin_associate":        apig.ResourcePluginBatchApisAssociate(),
 			"sbercloud_identity_role_assignment_v3":  iam.ResourceV3GroupRoleAssignment(),
